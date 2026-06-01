@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2023年度 流体力学II 期末試験問題</title>
+    <style>
+        
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, 'Times New Roman', 'Noto Serif JP', 'Georgia', serif;
+    line-height: 1.6;
+    color: #333;
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #ffffff;
+}
+h1 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 5px;
+    border-bottom: 2px solid #333;
+    padding-bottom: 10px;
+}
+.exam-meta {
+    text-align: center;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 30px;
+}
+h2 {
+    font-size: 18px;
+    border-bottom: 1px solid #666;
+    padding-bottom: 5px;
+    margin-top: 40px;
+    color: #111;
+}
+h3 {
+    font-size: 15px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+p, li {
+    font-size: 14px;
+}
+ul, ol {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+li {
+    margin-bottom: 5px;
+}
+blockquote {
+    border-left: 3px solid #ccc;
+    padding-left: 15px;
+    color: #555;
+    background-color: #f9f9f9;
+    margin: 15px 0;
+    padding: 10px 15px;
+}
+code {
+    font-family: Monaco, Consolas, 'Courier New', Courier, monospace;
+    background-color: #f4f4f4;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 90%;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 20px 0;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+th {
+    background-color: #f2f2f2;
+}
+pre {
+    background-color: #f4f4f4;
+    padding: 10px;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 1.2;
+    overflow-x: auto;
+}
+strong, b {
+    font-weight: normal;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+div[align="center"] {
+    text-align: center;
+    margin: 20px 0;
+}
+div[align="center"] p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+.download-container {
+    text-align: center;
+    margin: 20px 0 30px 0;
+}
+.download-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #333;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    border: 1px solid #333;
+    transition: all 0.2s ease;
+}
+.download-btn:hover {
+    background-color: #f4f4f4;
+    color: #333;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+    </style>
+    <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        enableMenu: false
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="download-container">
+        <a href="./fluid_dynamics_exam2023.pdf" target="_blank" class="download-btn">📄 PDF版問題用紙を表示・ダウンロード</a>
+    </div>
+    <h1>2023年度 流体力学II 期末試験問題</h1>
+<p><strong>試験科目：</strong> 流体力学II<br />
+<strong>満点：</strong> 78点（第1問：46点、第2問：23点、第3問：9点）<br />
+<strong>注意事項：</strong> 解答はすべて解答用紙 of 指定された箇所に記入すること。必要に応じて、マークシート形式の記号に従ってマークすること。</p>
+<hr />
+<h2>第1問（計46点）</h2>
+<p>強さ $m$ ($m > 0$) の湧き出しと、強さ $q$ ($q > 0$) の渦を原点に重ね合わせた二次元旋回湧き出し流（螺旋流）を考える。この流れの複素ポテンシャル $W(z)$ は、極座標 $(r, \theta)$ を用いた複素数 $z = r e^{i\theta}$ （ただし $r > 0$, $0 \le \theta < 2\pi$）を用いて次のように表される。
+$$W(z) = -(m + iq) \log z$$
+ここで $\log z$ は複素対数関数であり、その主値を考えることで $\log z = \log r + i\theta$ とする（$\log r$ は $r$ の自然対数）。以下の問いに答えよ。</p>
+<div align="center">
+  <img src="images/spiral_flow.png" alt="図1：二次元旋回湧き出し流（螺旋流）の極座標系における物理モデル" width="350">
+  <p>図1：二次元旋回湧き出し流（螺旋流）の極座標系における物理モデル</p>
+</div>
+
+<h3>(a) 速度ポテンシャルと流れの関数の分離（5点 × 8 ＝ 40点）</h3>
+<p>複素ポテンシャル $W(z)$ は速度ポテンシャル $\phi(r, \theta)$ と流れの関数 $\psi(r, \theta)$ を用いて $W(z) = \phi + i\psi$ と定義される。
+$W(z)$ を実部と虚部に分離して $\phi(r, \theta)$ と $\psi(r, \theta)$ を求め、それぞれを以下の形式と比較したとき、定数 $A_\phi, B_\phi, A_\psi, B_\psi$ および関数 $f_\phi(r), g_\phi(\theta), f_\psi(r), g_\psi(\theta)$ に当てはまるものをそれぞれ答えよ。
+$$\phi(r, \theta) = A_\phi f_\phi(r) + B_\phi g_\phi(\theta)$$
+$$\psi(r, \theta) = A_\psi f_\psi(r) + B_\psi g_\psi(\theta)$$</p>
+<ul>
+<li><strong>[ 空欄1 ]</strong> $A_\phi$</li>
+<li><strong>[ 空欄2 ]</strong> $f_\phi(r)$</li>
+<li><strong>[ 空欄3 ]</strong> $B_\phi$</li>
+<li><strong>[ 空欄4 ]</strong> $g_\phi(\theta)$</li>
+<li><strong>[ 空欄5 ]</strong> $A_\psi$</li>
+<li><strong>[ 空欄6 ]</strong> $f_\psi(r)$</li>
+<li><strong>[ 空欄7 ]</strong> $B_\psi$</li>
+<li><strong>[ 空欄8 ]</strong> $g_\psi(\theta)$</li>
+</ul>
+<hr />
+<h3>(b) 流速成分と圧力分布（4点）</h3>
+<ol>
+<li>極座標表示における半径方向流速 $u_r$ および周方向流速 $u_\theta$ は、速度ポテンシャル $\phi$ を用いてそれぞれ $u_r = \frac{\partial \phi}{\partial r}$, $u_\theta = \frac{1}{r} \frac{\partial \phi}{\partial \theta}$ と表される。<u>これらを用いて、流速成分 $u_r$ および $u_\theta$ を $m, q, r$ を用いて表せ。</u></li>
+<li>流体の密度を $\rho$ とし、十分遠方（$r \to \infty$）において圧力が $p_0$、流速が $0$ であるとする。この流れにおいて、半径 $r=R$ の円柱面を考える。なお、この円柱面は流れを乱さない仮想的な境界（または流体を透過する多孔質の円柱壁面）であるとする。<u>このとき、円柱表面（$r=R$）における圧力分布 $p(R)$ をベルヌーイの定理を用いて求めよ。</u>また、得られた圧力の式に含まれる項を次の選択肢からすべて選べ。</li>
+<li><strong>【選択肢】</strong> $p_0$, $R^{-1}$, $R^{-2}$, $R^{-3}$, $R^{-4}$</li>
+</ol>
+<hr />
+<h3>(c) 螺旋状流線の幾何的特徴（2点）</h3>
+<p>この流れにおける流線は一般に螺旋状となる。流線上では流れの関数が一定（$\psi = \text{const}$）である。
+境界条件として $r=R$ のときに $\theta=0$ となる流線を考える。
+1. <u>この流線の方程式 $\theta(r)$ を $m, q, R$ を用いて表せ。</u>
+2. この流線において、 $r = R^{1/2}$ のときの流線の角度を $\theta_2$、 $r = R^{1/3}$ のときの流線の角度を $\theta_3$ とするとき、その比は $\frac{\theta_3}{\theta_2} = \frac{D}{C}$ と表される。<u>このとき、最も簡単な整数定数の組 $C$ および $D$ を求めよ。</u></p>
+<hr />
+<h2>第2問（計23点）</h2>
+<p>平板上の二次元定常層流境界層における速度分布 $u(y)$ を5次多項式で近似することを考える。主流速度を $U$, 境界層厚さを $\delta$ とし、壁面からの距離を $y$ （$0 \le y \le \delta$）とするとき、速度分布を以下のように仮定する。
+$$u(y) = U \left[ \frac{11}{6} \left(\frac{y}{\delta}\right) + A \left(\frac{y}{\delta}\right)^2 + B \left(\frac{y}{\delta}\right)^3 + C \left(\frac{y}{\delta}\right)^4 + D \left(\frac{y}{\delta}\right)^5 \right]$$</p>
+<div align="center">
+  <img src="images/boundary_layer.png" alt="図2：平板上の二次元定常層流境界層における速度分布" width="550">
+  <p>図2：平板上の二次元定常層流境界層における速度分布</p>
+</div>
+
+<h3>(a) 境界条件の適用と係数の決定（16点：Aの決定 7点、B〜Dの決定 各3点）</h3>
+<ol>
+<li>平板上に外部圧力勾配がない（$\frac{dp}{dx} = 0$）場合の二次元定常層流境界層方程式は、動粘性係数を $\nu$ とすると以下のように表される。
+   $$u \frac{\partial u}{\partial x} + v \frac{\partial u}{\partial y} = \nu \frac{\partial^2 u}{\partial y^2}$$
+   壁面（$y=0$）において、粘性流体の粘着条件（滑りなし条件） $u(0)=0, v(0)=0$ が成り立つ。これを境界層方程式に適用すると、壁面（$y=0$）において以下の条件が導かれる。
+   $$\left. \frac{\partial^2 u}{\partial y^2} \right|_{y=0} = 0$$
+   <u>この条件を速度分布の近似式 $u(y)$ に適用することで係数 $A$ を決定し</u>、以下のマーク形式で答えよ。
+   $$A = A_1 A_2 \times 10^{A_3}$$
+   （ここで $A_1$ は符号 $+$ または $-$、 $A_2, A_3$ は 0〜9 の整数値。例えば $A = 0$ の場合は $+0 \times 10^1$ とする）</li>
+<li>境界層の外縁（$y=\delta$）における以下の3つの境界条件を考える。</li>
+<li>速度が主流速度 $U$ に滑らかに接続する条件： $u(\delta) = U$</li>
+<li>外縁で速度勾配（せん断応力）が消失する条件： $\left. \frac{\partial u}{\partial y} \right|_{y=\delta} = 0$</li>
+<li>外縁で速度の曲率が消失する条件： $\left. \frac{\partial^2 u}{\partial y^2} \right|_{y=\delta} = 0$
+   <u>これら3つの条件を適用して、 $B, C, D$ に関する連立方程式を導き、それぞれの値を決定せよ。</u>また、結果を以下の符号と分数形式で答えよ。
+   $$B = B_1 \frac{B_2}{B_3}, \quad C = C_1 \frac{C_2}{C_3}, \quad D = D_1 \frac{D_2}{D_3}$$
+   （ここで $B_1, C_1, D_1$ は符号 $+$ または $-$、 $B_2, B_3, C_2, C_3, D_2, D_3$ は互いに素な正の整数）</li>
+</ol>
+<hr />
+<h3>(b) 壁面せん断応力と境界層厚さの関係（3点）</h3>
+<p>ニュートンの粘性法則より、壁面せん断応力 $\tau_w$ は粘性係数を $\mu$ とすると $\tau_w = \left. \mu \frac{\partial u}{\partial y} \right|_{y=0} = \frac{11}{6} \frac{\mu U}{\delta}$ と表される。
+一方、運動量積分方程式などから得られる壁面せん断応力の別の表現として、以下の式が与えられているとする。
+$$\tau_w = \frac{1}{3} \rho U^2 \sqrt{\frac{\mu}{\rho U x}}$$
+（ここで $x$ は平板前縁からの距離、 $\rho$ は流体密度）
+これら2つの式を等値することで、境界層厚さ $\delta$ と平板前縁からの距離 $x$ の比の二乗 $\frac{\delta^2}{x^2}$ について、局所レイノルズ数 $Re_x = \frac{\rho U x}{\mu}$ を用いた以下の関係式が導かれる。
+$$\frac{\delta^2}{x^2} = \text{定数} \cdot Re_x^{-1}$$
+<u>この関係式における「定数」を、有効数字2桁を用いて次のように表すとき、定数 $E_1, E_2, E_3$ に当てはまる数値を答えよ。</u>
+$$\text{定数} \approx E_1.E_2 \times 10^{E_3}$$
+（ここで $E_1, E_2, E_3$ は 0〜9 の整数値）</p>
+<hr />
+<h3>(c) 境界層厚さのべき乗則（4点）</h3>
+<p>(b) の結果から、境界層厚さ $\delta$ は平板前縁からの距離 $x$ やその他の物理量を用いて、以下のように表すことができる。
+$$\frac{\delta}{x} = C' \rho^{F/2} \mu^{G/2} U^{H/2} x^{I/2}$$
+（ここで $C'$ は定数）
+<u>このとき、各べき指数 $F, G, H, I$ の値を求めよ。</u></p>
+<hr />
+<h2>第3問（計9点）</h2>
+<p>一様流の中に置かれた回転する円柱に働く揚力（マグヌス効果）と重力のつり合いについて考える。
+流体（空気）の密度を $\rho$、円柱の直径を $d$、奥行き長さを $H$、一様流の速度を $U$、重力加速度を $g$ とする。また、円柱は内部まで均質な密度 $\rho_s$ を持つ中実円柱（全質量 $M = \rho_s \frac{\pi}{4} d^2 H$）であり、その回転角速度を $\Omega$ とする。ここでは、粘性による抗力や円柱端部の三次元効果は無視できる理想的な二次元流れを仮定する。</p>
+<div align="center">
+  <img src="images/magnus_effect.png" alt="図3：一様流中の回転円柱に働く揚力と重力のつり合い" width="350">
+  <p>図3：一様流中の回転円柱に働く揚力と重力のつり合い</p>
+</div>
+
+<h3>(a) 揚力発生の原理（6点）</h3>
+<p>水平右向きの一様流に対し、円柱に重力と反対方向（上向き）の揚力を発生させるためには、円柱を次の選択肢のどちらに回転させればよいか。
+   * <strong>【選択肢】</strong> 1. 反時計回り、 2. 時計回り</p>
+<p><u>回転方向の番号を答え、またそのときに揚力が発生するメカニズムを、一様流と回転による随伴流れの重ね合わせに伴う流速の変化、およびベルヌーイの定理に基づく圧力の変化に言及しながら簡潔に説明せよ。</u></p>
+<hr />
+<h3>(b) 重力と揚力のつり合い（3点）</h3>
+<p>円柱のまわりの循環 $\Gamma$ が $\Gamma = \frac{\pi}{2} d^2 \Omega$ で与えられるとする。<u>クッタ・ジューコフスキーの定理から得られる円柱全体の揚力 $L_{\text{total}} = \rho U \Gamma H$ と、円柱に働く重力 $W = Mg$ がちょうどつり合うために必要な回転角速度 $\Omega$ を求めよ。</u>
+このとき、 $\Omega$ と物理量との比例関係が以下のように表されるとき、定数 $A, B, C$ を求めよ。
+$$\Omega \propto \rho_s^A \rho^B U^C$$</p>
+</body>
+</html>
